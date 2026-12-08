@@ -54,3 +54,11 @@ GEMINI_API_KEY=your_gemini_api_key
 SECRET_KEY=your_secret_key
 DATABASE_URL=sqlite:///./resolveai.db
 uvicorn app.main:app --app-dir backend --reload
+
+## Developer
+
+**Abhishek Somase**
+
+BCA Graduate | Aspiring AI Developer
+
+GitHub: [Abhi9130](https://github.com/Abhi9130)
