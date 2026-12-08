@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveAI - Smart Support Copilot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-logo">🤖</div>
+            <h2>Resolve<span>AI</span></h2>
+            <p>Smart Support Copilot</p>
+        </div>
+
+        <nav>
+            <a class="nav-item active" href="#dashboard"><i data-lucide="house"></i>Dashboard</a>
+            <a class="nav-item" href="#assistant"><i data-lucide="message-circle"></i>AI Assistant</a>
+            <a class="nav-item" href="#knowledge"><i data-lucide="book-open"></i>Knowledge Base</a>
+            <a class="nav-item" href="#tickets"><i data-lucide="tickets"></i>Tickets</a>
+            <a class="nav-item" href="#analytics"><i data-lucide="chart-no-axes-column"></i>Analytics</a>
+            <a class="nav-item" href="#settings"><i data-lucide="settings"></i>Settings</a>
+            <a class="nav-item" href="#profile"><i data-lucide="user-circle"></i>Profile</a>
+        </nav>
+
+        <div class="sidebar-promo">
+            <div>✨</div>
+            <h3>Boost Your Support Efficiency</h3>
+            <p>with ResolveAI</p>
+            <button>Learn More →</button>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">A</div>
+            <div><strong id="sidebarUser">User</strong><small>Admin</small></div>
+        </div>
+
+        <button class="logout-btn" id="logoutBtn">
+            <i data-lucide="log-out"></i> Logout
+        </button>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="search-box">
+                <i data-lucide="search"></i>
+                <input id="globalSearch" placeholder="Search tickets, documents...">
+            </div>
+            <div class="top-actions">
+                <button class="notification-btn"><i data-lucide="bell"></i><span>2</span></button>
+                <div class="online-status"><span></span> Online</div>
+            </div>
+        </header>
+
+        <section class="hero" id="dashboard">
+            <div class="hero-content">
+                <h1>Welcome Back, <span id="welcomeName">User!</span> 👋</h1>
+                <p>Your AI-powered support assistant is here to help you.</p>
+                <div class="hero-buttons">
+                    <button class="primary-btn" data-go="assistant">Ask AI Assistant →</button>
+                    <button class="outline-btn" data-go="knowledge">Browse Knowledge Base</button>
+                </div>
+            </div>
+            <div class="hero-robot">
+                <div class="robot-circle">🤖</div>
+                <div class="hero-slogan">
+                    <h2>ResolveAI</h2>
+                    <p>Smarter Support.<br>Happier Customers.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card blue-card">
+                <div class="stat-icon">🎫</div>
+                <div><h2 id="totalTickets">--</h2><p>Total Tickets</p></div>
+                <span class="stat-trend">↗</span>
+            </article>
+            <article class="stat-card green-card">
+                <div class="stat-icon">✓</div>
+                <div><h2 id="resolvedTickets">--</h2><p>Resolved</p></div>
+                <span class="stat-trend">↗</span>
+            </article>
+            <article class="stat-card orange-card">
+                <div class="stat-icon">⏳</div>
+                <div><h2 id="pendingTickets">--</h2><p>Pending</p></div>
+                <span class="stat-trend">↗</span>
+            </article>
+            <article class="stat-card purple-card">
+                <div class="stat-icon">✨</div>
+                <div><h2>94.2%</h2><p>AI Accuracy</p></div>
+                <span class="stat-trend">↗</span>
+            </article>
+        </section>
+
+        <section class="analytics-grid">
+            <article class="panel ticket-analytics" id="analytics">
+                <div class="panel-heading">
+                    <h3>📊 Ticket Analytics</h3>
+                    <div class="period-buttons">
+                        <button class="selected">7D</button>
+                        <button>30D</button>
+                        <button>90D</button>
+                        <button>1Y</button>
+                    </div>
+                </div>
+                <div class="chart-legend">
+                    <span>🔵 Total</span>
+                    <span>🟢 Resolved</span>
+                    <span>🟠 Pending</span>
+                </div>
+                <div class="chart-placeholder">
+                    <div class="chart-y"><span>1000</span><span>750</span><span>500</span><span>250</span><span>0</span></div>
+                    <div class="chart-area">
+                        <svg viewBox="0 0 600 190" preserveAspectRatio="none">
+                            <path d="M0 150 L90 120 L180 130 L270 75 L360 50 L450 25 L540 65" class="line-total"/>
+                            <path d="M0 170 L90 150 L180 155 L270 120 L360 100 L450 85 L540 115" class="line-resolved"/>
+                            <path d="M0 185 L90 175 L180 180 L270 165 L360 150 L450 155 L540 170" class="line-pending"/>
+                        </svg>
+                        <div class="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel category-panel">
+                <h3>Ticket Categories</h3>
+                <div class="donut-wrap">
+                    <div class="donut"><div><strong id="categoryTotal">--</strong><small>Total</small></div></div>
+                    <div class="category-legend" id="categoryBreakdown">
+                        <p>No ticket categories yet.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel ai-tools-panel" id="ai-tools">
+    <div class="panel-heading">
+        <h3>✨ AI Tools</h3>
+        <span class="online-status">Powered by Gemini</span>
+    </div>
+
+    <div class="ai-tools-grid">
+        <div class="ai-tool-card">
+            <h3>🎫 AI Ticket Analyzer</h3>
+            <p>Analyze customer issues and identify priority, category and sentiment.</p>
+            <form id="analyzerForm">
+                <textarea id="ticketDescription" placeholder="Enter customer ticket description..." minlength="5" maxlength="10000" required></textarea>
+                <button type="submit" class="primary-btn">Analyze Ticket</button>
+            </form>
+            <div id="analysisResult" class="ai-result" aria-live="polite"></div>
+        </div>
+
+        <div class="ai-tool-card">
+            <h3>💬 AI Reply Generator</h3>
+            <p>Generate professional customer support replies instantly.</p>
+            <form id="replyForm">
+                <textarea id="customerMessage" placeholder="Enter customer message..." minlength="2" maxlength="10000" required></textarea>
+                <select id="replyTone">
+                    <option value="Professional">Professional</option>
+                    <option value="Friendly">Friendly</option>
+                    <option value="Empathetic">Empathetic</option>
+                    <option value="Formal">Formal</option>
+                </select>
+                <button type="submit" class="primary-btn">Generate Reply</button>
+            </form>
+            <div id="replyResult" class="ai-result" aria-live="polite"></div>
+        </div>
+    </div>
+</section>
+<section class="panel knowledge-panel" id="knowledge">
+            <div class="panel-heading">
+                <h3>📚 Knowledge Base</h3>
+                <span class="online-status">AI Ready</span>
+            </div>
+            <p>Upload company PDF documents to help ResolveAI answer questions.</p>
+            <form id="knowledgeUploadForm">
+                <input type="file" id="knowledgeFile" accept=".pdf,application/pdf" required>
+                <button type="submit" class="primary-btn">Upload PDF</button>
+            </form>
+            <div id="uploadStatus" role="status"></div>
+        </section>
+
+        <form id="createTicketForm" class="ticket-create-form">
+    <h3>➕ Create New Ticket</h3>
+    <input id="ticketSubject" type="text" placeholder="Ticket Subject" minlength="3" required>
+    <textarea id="ticketDescriptionNew" placeholder="Describe customer issue..." minlength="5" required></textarea>
+    <select id="ticketCategory">
+        <option>General</option>
+        <option>Technical</option>
+        <option>Billing</option>
+        <option>Account</option>
+        <option>Delivery</option>
+    </select>
+    <select id="ticketPriority">
+        <option>Medium</option>
+        <option>Low</option>
+        <option>High</option>
+        <option>Urgent</option>
+    </select>
+    <button type="submit" class="primary-btn">Create Ticket</button>
+    <p id="ticketFormStatus"></p>
+</form>
+<section class="lower-grid">
+            <article class="panel recent-tickets" id="tickets">
+                <div class="panel-heading">
+                    <h3>🎫 Recent Tickets</h3>
+                    <button class="text-btn" data-go="tickets">View All →</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>#</th><th>Customer</th><th>Query</th><th>Category</th><th>Priority</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="recentTickets">
+                            <tr><td colspan="7">Loading tickets...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <aside class="right-column">
+                <article class="panel assistant-panel" id="assistant">
+                    <div class="panel-heading">
+                        <h3>🤖 AI Assistant</h3>
+                        <span class="online-status"><span></span> Online</span>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="assistant-message">
+                            <div>Hello! 👋<br>I'm ResolveAI. How can I help you today?</div>
+                        </div>
+                    </div>
+
+                    <div class="suggestions">
+                        <button type="button" data-question="Find account details">Find account details</button>
+                        <button type="button" data-question="Check refund policy">Check refund policy</button>
+                        <button type="button" data-question="Summarize document">Summarize document</button>
+                        <button type="button" data-question="Create support ticket">Create support ticket</button>
+                    </div>
+
+                    <form id="chatForm" class="chat-input">
+                        <input id="chatQuestion" placeholder="Type your question..." autocomplete="off">
+                        <button type="submit" aria-label="Send message">➤</button>
+                    </form>
+                </article>
+
+                <article class="panel chat-history-panel">
+                    <div class="panel-heading">
+                        <h3>🕘 Previous Conversations</h3>
+                        <button type="button" class="text-btn" id="refreshChatHistory">Refresh</button>
+                    </div>
+                    <div id="chatHistoryList">
+                        <p>Loading conversations...</p>
+                    </div>
+                </article>
+
+                <article class="panel efficiency-card">
+                    <h3>✨ Your Support<br>Just Got Smarter!</h3>
+                    <p>Powered by Generative AI</p>
+                    <button data-go="analytics">Explore Features →</button>
+                </article>
+            </aside>
+        </section>
+
+        <footer>© 2026 ResolveAI — Enterprise AI Support Copilot</footer>
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+<script>if(window.lucide) lucide.createIcons();</script>
+</body>
+</html>
+
+
+
