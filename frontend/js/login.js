@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/api/v1";
+const API_URL = "https://resolveai-x3ey.onrender.com/api/v1";
 
 const form = document.getElementById("loginForm");
 const errorBox = document.getElementById("loginError");
@@ -45,3 +45,4 @@ form.addEventListener("submit", async (event) => {
         loginBtn.textContent = "Login to ResolveAI ?";
     }
 });
+

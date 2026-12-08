@@ -1,4 +1,4 @@
-﻿const API = "http://127.0.0.1:8000/api/v1";
+const API = "https://resolveai-x3ey.onrender.com/api/v1";
 const token = localStorage.getItem("resolveai_token");
 const $ = (id) => document.getElementById(id);
 
@@ -475,3 +475,5 @@ async function loadChatHistory() {
 $("refreshChatHistory")?.addEventListener("click", loadChatHistory);
 
 loadChatHistory();
+
+
